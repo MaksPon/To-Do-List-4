@@ -1,0 +1,164 @@
+/* Переменные для быстрой настройки цветов */
+/* Переменные для Тёмной Темы */
+:root {
+    --bg-color: #121212;           /* Глубокий чёрный фон */
+    --card-bg: #1e1e1e;            /* Цвет карточки */
+    --primary-color: #bb86fc;      /* Неоновый фиолетовый */
+    --text-main: #e0e0e0;          /* Светло-серый текст */
+    --text-dim: #a0a0a0;           /* Приглушенный текст */
+    --input-bg: #2d2d2d;           /* Фон полей ввода */
+    --danger-color: #cf6679;       /* Мягкий красный */
+    --shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+    margin: 0;
+}
+
+.todo {
+    width: 100%;
+    max-width: 400px;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid #333;
+}
+
+.todo_title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: var(--primary-color);
+    letter-spacing: -1px;
+}
+
+/* Поля ввода */
+input[type="text"] {
+    width: 100%;
+    background: var(--input-bg);
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 12px 15px;
+    color: white;
+    outline: none;
+    transition: all 0.3s;
+    box-sizing: border-box; /* Чтобы padding не раздувал инпут */
+}
+
+input[type="text"]:focus {
+    border-color: var(--primary-color);
+    background: #333;
+}
+
+
+.field {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.button {
+    background: var(--primary-color);
+    color: #000; /* На светлом фиолетовом черный текст читается лучше */
+    border: none;
+    padding: 0 20px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* Список задач */
+.todo_list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.todo_list li {
+    background: #252525;
+    margin-bottom: 12px;
+    padding: 16px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #333;
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Кнопка удаления (крестик) */
+.delete-btn {
+    background: rgba(207, 102, 121, 0.1);
+    color: var(--danger-color);
+    border: 1px solid var(--danger-color);
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.delete-btn:hover {
+    background: var(--danger-color);
+    color: white;
+}
+
+/* Инфо панель */
+.todo_info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-dim);
+    border-top: 1px solid #333;
+    padding-top: 15px;
+}
+
+#deleteAll {
+    background: none;
+    border: none;
+    color: var(--danger-color);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Анимация */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Увеличиваем шрифт для мобилок, чтобы не зумило */
+input[type="text"], 
+input[type="search"], 
+textarea {
+    font-size: 16px !important; 
+}
+
+/* Опционально: сделаем всё чуть крупнее для пальцев */
+@media (max-width: 600px) {
+    .todo {
+        width: 90%;      /* Чтобы не прилипало к краям экрана */
+        padding: 20px;
+    }
+    
+    .button, .delete-btn {
+        min-width: 44px; /* Минимальный размер для нажатия пальцем по стандартам Apple/Google */
+        min-height: 44px;
+    }
+}

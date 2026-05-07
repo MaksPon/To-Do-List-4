@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Todo</title>
+    <link rel="stylesheet" href="css/index.css">
+    <script src="js/index.js" defer></script>
+
+    <link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+
+</head>
+
+<body>
+    <div class="todo">
+        <h1 class="todo_title">To Do List</h1>
+
+        <!-- Форма добавления -->
+        <form class="todo_form" id="addForm">
+            <div class="field">
+                <input type="text" id="newTask" placeholder="Внеси задание" autocomplete="off">
+                <button class="button" type="submit">Добавить</button>
+            </div>
+        </form>
+
+        <!-- Поиск -->
+        <div class="todo_field search-field">
+            <input type="text" id="searchTask" placeholder="Искать задачу...">
+        </div>
+
+        <!-- Инфо и счетчик -->
+        <div class="todo_info">
+            <div>Всего заданий: <span id="totalTasks">0</span></div>
+            <button id="deleteAll" type="button">удалить все</button>
+        </div>
+
+        <!-- Список -->
+        <ul class="todo_list" id="todoList">
+            <!-- Сюда будем рендерить задачи через JS -->
+        </ul>
+
+        <div id="emptyMessage"></div>
+    </div>
+
+
+</body>
+
+</html>
